@@ -5,6 +5,7 @@ qa/captures/
 *.jpeg
 *.webp
 *.mp4
+!assets/img/jt.jpg
 
 # Dependencias / build
 node_modules/
