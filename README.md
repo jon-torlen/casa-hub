@@ -1,47 +1,44 @@
-# CasaHub PA — Réplica del sitio
+# CasaHub PA — Sitio dividido (HTML / CSS / JS)
 
-Réplica estática de la landing **CasaHub PA | Real Estate & Mortgage Solutions in Eastern PA**
-(bienes raíces + hipotecas en el este de Pensilvania: Lehigh Valley, Wilkes-Barre/Scranton y Poconos).
+Versión del landing CasaHub PA con el **mismo diseño y funcionalidad** que la réplica original,
+reorganizada en archivos separados y con **datos ficticios** + crédito del autor.
 
 ## Estado actual
 
-- **Fuente de verdad:** `casahub_pa_real_estate_mortgage_hub.html` (código entregado por el usuario).
-- **`index.html`:** copia byte-por-byte de esa fuente (SHA-256 `72890DC3661B75CCFFFF4F1239FF2C1C3585D46CD9A8BFA9D023CE1358039FE5`).
-- El enlace de edición de Google Sites (`.../p/1SehwcCN3Drdoi64q-t0Zg80tEkPvHIaI/edit`)
-  **requiere inicio de sesión de Google** y no fue posible inspeccionarlo de forma anónima.
-- Approach acordado (**híbrido**): construir la réplica desde el HTML entregado y dejar el QA
-  preparado para contrastar con Google Sites en cuanto se facilite acceso (URL pública,
-  capturas o sesión iniciada).
-- Todo cambio, decisión o pendiente se registra en [`memory.md`](memory.md).
+- **`index.html`**: HTML semántico; ya no contiene CSS ni JavaScript inline.
+- **`assets/css/styles.css`**: estilos personalizados (incluye el crédito del footer).
+- **`assets/js/tailwind-config.js`**: configuración de marca de Tailwind (colores y fuentes).
+- **`assets/js/app.js`**: toda la interactividad (idiomas, calculadora, filtros, formulario).
+- **`assets/img/jt.jpg`**: avatar del crédito.
+- **`casahub_pa_real_estate_mortgage_hub.html`**: referencia histórica original (inmutable).
+- Datos ficticios: teléfono `555-010-0199`, correo `nombre@ejemplo.com` y nombres de
+  regiones/ciudades inventados (Valverde Valley, Harborview/Stonegate, Sierra Azul, etc.).
+- Crédito en el footer: `creado por: Jonathan Toro` → https://jon-torlen.github.io/
 
-## Estructura del repositorio
+## Estructura
 
 | Archivo | Uso |
 | --- | --- |
-| `index.html` | Sitio publicable (entry point). No editar sin actualizar la referencia. |
-| `casahub_pa_real_estate_mortgage_hub.html` | Copia canónica e inmutable del código entregado. |
-| `qa.md` | Plan de QA: código, contenido, imágenes, interactividad y comparación con Google Sites. |
-| `qa/check-integrity.ps1` | Verificación automática de integridad (hash, textos, imágenes, funciones). |
-| `memory.md` | Registro cronológico de cambios y decisiones (append-only). |
-| `.gitignore` | Exclusiones para el repositorio. |
+| `index.html` | Punto de entrada; solo HTML + enlaces a CSS/JS. |
+| `assets/css/styles.css` | Estilos propios (scroll suave y crédito del autor). |
+| `assets/js/tailwind-config.js` | Config de Tailwind (debe cargar después del CDN). |
+| `assets/js/app.js` | Lógica de la página. |
+| `assets/img/jt.jpg` | Imagen pequeña del crédito (22×22 px en pantalla). |
+| `casahub_pa_real_estate_mortgage_hub.html` | Copia original del código entregado (referencia histórica). |
+| `qa.md` / `qa/check-integrity.ps1` | Plan y script de QA. |
+| `memory.md` | Registro cronológico de cambios. |
 
 ## Ver en local
 
-La página es un único HTML estático. Requiere conexión a internet para los CDNs
-(Tailwind, Google Fonts, Font Awesome) y las imágenes de Unsplash.
+Se necesita internet para los CDNs (Tailwind, Google Fonts, Font Awesome) y las fotos de Unsplash.
 
 ```powershell
-# Opción 1: servidor local con Python (si está instalado)
-python -m http.server 8080
-
-# Opción 2: servidor local con Node (sin instalar paquetes)
-npx.cmd serve .
-
-# Opción 3: abrir index.html directamente en el navegador
-# En todos los casos: http://localhost:8080
+python -m http.server 8080      # si Python está instalado
+npx.cmd serve .                 # alternativa con Node
+# abrir http://localhost:8080
 ```
 
-> En este equipo no hay Python; se validó con un servidor Node temporal fuera del repo.
+> Importante: servir por HTTP (no abrir con `file://`) para que se carguen CSS/JS externos.
 
 ## QA
 
@@ -49,14 +46,12 @@ npx.cmd serve .
 powershell -ExecutionPolicy Bypass -File qa\check-integrity.ps1
 ```
 
-El checklist completo y el procedimiento de comparación con Google Sites están en [`qa.md`](qa.md).
+El checklist completo está en [`qa.md`](qa.md). El script verifica estructura, datos ficticios,
+crédito, secciones, textos y funciones; los hashes se muestran como información, no como fallo.
 
 ## GitHub
 
-Repositorio remoto: **https://github.com/jon-torlen/casa-hub** (privado).
-Rama `main`, remoto `origin` configurado y código ya subido.
-
-Para actualizar:
+Repositorio privado: **https://github.com/jon-torlen/casa-hub**, rama `main`, remoto `origin`.
 
 ```powershell
 git add .
@@ -64,11 +59,8 @@ git commit -m "Descripcion del cambio"
 git push
 ```
 
-Antes de cada push: ejecutar `qa\check-integrity.ps1` y añadir una entrada a `memory.md`.
+Antes de cada push: ejecutar el QA y añadir una entrada a `memory.md`.
 
-## Contacto y datos del negocio
+## Contacto ficticio
 
-- Teléfono: **570-589-0012** (`tel:5705890012`).
-- Idiomas: inglés / español (toggle en 3 ubicaciones).
-- Regiones: Lehigh Valley, Wilkes-Barre/Scranton, Poconos.
-- Sin backend: el formulario muestra un modal de confirmación local (no envía datos).
+Teléfono `555-010-0199`, correo de ejemplo `nombre@ejemplo.com`. No son datos reales.

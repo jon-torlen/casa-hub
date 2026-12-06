@@ -104,6 +104,32 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
 - Capturas de evidencia en `qa/captures/` (ignoradas por Git).
 - Pendientes: **ninguno**. Repo privado `jon-torlen/casa-hub`, rama `main`, todo pusheado.
 
+## 2026-12-06 — División HTML/CSS/JS, datos ficticios y crédito del autor
+
+**Estado:** HECHO.
+
+- Solicitud del usuario: separar el proyecto en HTML, CSS y JS sin perder calidad; añadir
+  en el footer `creado por: Jonathan Toro` con enlace a `https://jon-torlen.github.io/`
+  y la imagen `JT.jpg` muy pequeña; cambiar direcciones, teléfonos y correos por ficticios.
+- Aclaración respondida: "direcciones" = **todas las regiones y ciudades**, no solo el teléfono.
+- Estructura nueva:
+  - `index.html` (solo HTML; sin JS/CSS inline) — hash actual
+    `D7ED6724A4BFCDDFF1190DEDD001E2B80608335986E42060E50F9D9CA3B4169C`.
+  - `assets/css/styles.css` (5 reglas: scroll suave, `.creator-credit`, hover/focus,
+    `.creator-credit strong`, `.creator-avatar` 22 px).
+  - `assets/js/tailwind-config.js` y `assets/js/app.js` (7 funciones de interactividad).
+  - `assets/img/jt.jpg` (copia de `C:\Users\jdt_l\OneDrive\Documentos\PORTAFOLIO\JT.jpg`).
+- Datos ficticios: teléfono `555-010-0199`, correo `nombre@ejemplo.com`, regiones
+  Valverde Valley / Harborview–Stonegate / Sierra Azul y ciudades inventadas.
+  Códigos internos `data-region` también ficticios (`valverde`, `north`, `sierra`).
+- La referencia histórica `casahub_pa_real_estate_mortgage_hub.html` NO se modificó.
+- Incidente resuelto: un reemplazo con PowerShell dañó los acentos (UTF-8 → Windows-1252);
+  se reconstruyó `index.html` desde `git show HEAD:index.html` con Node (UTF-8 seguro).
+  Otro falso problema: el servidor temporal de QA servía CSS con MIME incorrecto; se corrigió
+  el servidor temporal, no el proyecto.
+- QA: `qa/check-integrity.ps1` PASS; smoke test en navegador PASS (idiomas, calculadora,
+  filtros, acentos, avatar 22×22 px, sin errores de consola). `qa.md` y `README.md` actualizados.
+
 ### Siguiente entrada (plantilla)
 
 ```markdown
