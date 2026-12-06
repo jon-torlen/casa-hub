@@ -129,6 +129,8 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
   el servidor temporal, no el proyecto.
 - QA: `qa/check-integrity.ps1` PASS; smoke test en navegador PASS (idiomas, calculadora,
   filtros, acentos, avatar 22×22 px, sin errores de consola). `qa.md` y `README.md` actualizados.
+- Ajuste final: `.gitignore` excluía `*.jpg`; se añadió `!assets/img/jt.jpg` para que la imagen
+  del crédito se versione (commit `0629e14`). Todo pusheado a `jon-torlen/casa-hub`.
 
 ### Siguiente entrada (plantilla)
 
