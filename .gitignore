@@ -1,3 +1,6 @@
+# Vídeos, audio e imágenes generados (carpeta X) no se versionan
+X/
+
 # Capturas y artefactos de QA
 qa/captures/
 *.png
