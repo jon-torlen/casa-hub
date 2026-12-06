@@ -51,18 +51,20 @@ powershell -ExecutionPolicy Bypass -File qa\check-integrity.ps1
 
 El checklist completo y el procedimiento de comparación con Google Sites están en [`qa.md`](qa.md).
 
-## Subir a GitHub
+## GitHub
 
-El repositorio local ya está inicializado (`git init`) con un commit inicial.
+Repositorio remoto: **https://github.com/jon-torlen/casa-hub** (privado).
+Rama `main`, remoto `origin` configurado y código ya subido.
+
+Para actualizar:
 
 ```powershell
-git remote add origin https://github.com/<TU-USUARIO>/casa-hub.git
-git branch -M main
-git push -u origin main
+git add .
+git commit -m "Descripcion del cambio"
+git push
 ```
 
-Si el repo remoto se crea con README/licencia, usar `git pull --rebase origin main` antes de pushear.
-Antes de cada push: ejecutar el QA y añadir una entrada a `memory.md`.
+Antes de cada push: ejecutar `qa\check-integrity.ps1` y añadir una entrada a `memory.md`.
 
 ## Contacto y datos del negocio
 

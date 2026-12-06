@@ -131,6 +131,18 @@ Resoluciones a revisar: **1440×900** (desktop), **768×1024** (tablet) y **390�
 
 > Las capturas generadas se guardan en `qa/captures/` y están excluidas por `.gitignore`.
 
+### 6.1 Intento de acceso con el navegador del usuario (2026-12-05)
+
+- Se inspeccionaron las ventanas abiertas de Brave: **no hay ninguna pestaña del sitio
+  de Google Sites** (solo pestañas nuevas, Gemini y un documento de Sheets).
+- La única ventana con título `CasaHub PA | Real Estate & Mortgage Solutions...`
+  estaba en Chrome apuntando a `localhost:8080`, es decir, **la copia local**, no el original.
+- El historial de Brave confirma únicamente la URL de **edición**
+  (`.../p/1SehwcCN3Drdoi64q-t0Zg80tEkPvHIaI/edit`, título
+  `CasaHub PA - Real Estate & Mortgage Hub - Google Sites`). No aparece URL pública `/view/`.
+- Conclusión: el original sigue siendo inaccesible sin sesión de Google. Para completar
+  el punto 6 hace falta la URL pública, capturas del editor o iniciar sesión.
+
 ### 5.1 Smoke test ejecutado (2026-12-05)
 
 Servido con un servidor Node temporal y verificado en navegador:
@@ -151,7 +163,7 @@ Servido con un servidor Node temporal y verificado en navegador:
 | --- | --- | --- | --- |
 | 2026-12-05 | Integridad de código (hash + checks) | PASS | `index.html` idéntico a la referencia; script `qa/check-integrity.ps1` |
 | 2026-12-05 | Render y smoke test local | PASS | Captura full-page + idiomas, calculadora y filtros verificados (punto 5.1) |
-| 2026-12-05 | Comparación visual con Google Sites | PENDIENTE | Sitio requiere login de Google; se necesita URL pública o capturas |
+| 2026-12-05 | Comparación visual con Google Sites | PENDIENTE | Sin sesión de Google; revisadas ventanas de Brave/Chrome e historial (punto 6.1), sin URL pública |
 
 **Veredicto actual:** la réplica es exacta respecto del código entregado.
 La comparación contra Google Sites queda **pendiente de acceso**.

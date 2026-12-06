@@ -73,7 +73,20 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
 - Git: `git init` + commit `8a0759b` con 7 archivos. Rama actual `master`.
 - `qa/captures/` queda fuera del repo por `.gitignore`.
 
-**Pendiente sin cambios:** comparación contra Google Sites (requiere acceso).
+## 2026-12-05 — Acceso a Google Sites y publicación en GitHub
+
+**Estado:** GitHub HECHO / comparación con Google Sites BLOQUEADA.
+
+- GitHub: se creó el repo **privado** `jon-torlen/casa-hub` con `gh repo create ... --private
+  --source . --remote origin --push`. Remoto `origin` configurado, rama `main` con tracking
+  y código subido. `README.md` actualizado con los datos reales del remoto.
+- Intento de ver el original en el navegador del usuario:
+  - El enlace de edición sigue redirigiendo a login de Google.
+  - No hay pestaña de Google Sites abierta en Brave (se enumeraron todas las ventanas).
+  - La ventana titulada CasaHub PA estaba en Chrome en `localhost:8080` (copia local).
+  - El historial de Brave solo contiene la URL de edición; no hay URL pública `/view/`.
+  - Se tomaron capturas de pantalla en `qa/captures/` (ignoradas por Git) como evidencia.
+- Conclusión: se mantiene PENDIENTE la comparación visual; docs actualizados (`qa.md`, punto 6.1).
 
 ### Siguiente entrada (plantilla)
 
