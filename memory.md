@@ -132,6 +132,20 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
 - Ajuste final: `.gitignore` excluía `*.jpg`; se añadió `!assets/img/jt.jpg` para que la imagen
   del crédito se versione (commit `0629e14`). Todo pusheado a `jon-torlen/casa-hub`.
 
+## 2026-12-06 — README orientado al producto, repo público y GitHub Pages
+
+**Estado:** HECHO.
+
+- `README.md` reescrito: eliminadas todas las referencias a réplicas/original; ahora describe
+  la página, público objetivo, potencial, funcionalidades, tecnología, estructura y ejecución.
+- Repositorio cambiado de privado a **público** (`gh repo edit --visibility public`).
+- GitHub Pages activado: `build_type=legacy`, rama `main`, raíz `/`.
+  URL: **https://jon-torlen.github.io/casa-hub/** (build verificado como `built`).
+- Homepage del repo apuntando a la URL de Pages.
+- Corrección de redacción en tres frases generadas por reemplazos de nombres ficticios
+  ("easy the interstate", "prime the interstate", "the the main highways").
+- Commits: `7171ee8` (README), `2ccab1f` (redacción). QA `check-integrity.ps1` PASS.
+
 ### Siguiente entrada (plantilla)
 
 ```markdown
