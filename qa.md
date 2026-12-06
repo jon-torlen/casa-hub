@@ -10,7 +10,7 @@ contra Google Sites en cuanto haya acceso.
 | --- | --- | --- |
 | `casahub_pa_real_estate_mortgage_hub.html` | Código canónico entregado | Disponible, SHA-256 `72890DC3661B75CCFFFF4F1239FF2C1C3585D46CD9A8BFA9D023CE1358039FE5` |
 | `index.html` | Réplica publicable | Copia byte-por-byte verificada |
-| Google Sites `.../p/1SehwcCN3Drdoi64q-t0Zg80tEkPvHIaI/edit` | Referencia visual original | **Bloqueada**: redirige a login de Google. Pendiente de acceso |
+| Google Sites `.../p/1SehwcCN3Drdoi64q-t0Zg80tEkPvHIaI/edit` | Referencia visual original | Accedida con sesión de Google; **comparación PASS** (punto 6.2). Sitio sin publicar: no hay URL `/view/` |
 
 > No se debe editar `index.html` directamente sin reflejar el cambio en `memory.md`
 > y decidir si la referencia canónica también debe actualizarse.
@@ -140,8 +140,22 @@ Resoluciones a revisar: **1440×900** (desktop), **768×1024** (tablet) y **390�
 - El historial de Brave confirma únicamente la URL de **edición**
   (`.../p/1SehwcCN3Drdoi64q-t0Zg80tEkPvHIaI/edit`, título
   `CasaHub PA - Real Estate & Mortgage Hub - Google Sites`). No aparece URL pública `/view/`.
-- Conclusión: el original sigue siendo inaccesible sin sesión de Google. Para completar
-  el punto 6 hace falta la URL pública, capturas del editor o iniciar sesión.
+- Conclusión inicial: sin sesión de Google no había acceso; se resolvió en el punto 6.2.
+
+### 6.2 Resultado de la comparación (2026-12-05) — PASS
+
+- Acceso conseguido con la sesión de Google del navegador de QA: editor y **vista previa**
+  (`/u/0/d/<id>/p/<page>/preview`). El sitio está **sin publicar** (el editor indica
+  "No se puede copiar el vínculo de un sitio no publicado"), por lo que no existe URL pública.
+- **Texto:** diff automático entre la vista previa y `http://localhost:8080`:
+  186 líneas normalizadas en cada uno, **0 líneas exclusivas** de cada lado.
+- **Imágenes:** las 7 URLs de Unsplash (IDs, `auto=format&fit=crop`, `w=`, `q=80`)
+  y sus 7 `alt` coinciden exactamente con la tabla del punto 4.
+- **Render:** cabecera, hero, pilares, vecindarios, calculadora, pasos, contacto y footer
+  coinciden. Las únicas diferencias visibles son propias del marco de Google Sites
+  (barra "Modo de vista previa", aviso de sitio no publicado y línea de título de página).
+- Evidencia: `qa/captures/gs-preview-full.png`, `qa/captures/gs-edit-login.png`
+  y `qa/captures/local-desktop.png` (capturas ignoradas por Git).
 
 ### 5.1 Smoke test ejecutado (2026-12-05)
 
@@ -163,7 +177,8 @@ Servido con un servidor Node temporal y verificado en navegador:
 | --- | --- | --- | --- |
 | 2026-12-05 | Integridad de código (hash + checks) | PASS | `index.html` idéntico a la referencia; script `qa/check-integrity.ps1` |
 | 2026-12-05 | Render y smoke test local | PASS | Captura full-page + idiomas, calculadora y filtros verificados (punto 5.1) |
-| 2026-12-05 | Comparación visual con Google Sites | PENDIENTE | Sin sesión de Google; revisadas ventanas de Brave/Chrome e historial (punto 6.1), sin URL pública |
+| 2026-12-05 | Comparación visual con Google Sites | PASS | Vista previa con sesión de Google: texto 186/186 líneas sin diferencias, 7 imágenes idénticas, render coincidente (punto 6.2) |
 
-**Veredicto actual:** la réplica es exacta respecto del código entregado.
-La comparación contra Google Sites queda **pendiente de acceso**.
+**Veredicto final:** PASS. La réplica es exacta respecto del código entregado
+(hash byte-por-byte) y del sitio original de Google Sites (texto, imágenes y render).
+No fue necesario modificar `index.html`.

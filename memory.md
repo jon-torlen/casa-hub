@@ -88,6 +88,22 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
   - Se tomaron capturas de pantalla en `qa/captures/` (ignoradas por Git) como evidencia.
 - Conclusión: se mantiene PENDIENTE la comparación visual; docs actualizados (`qa.md`, punto 6.1).
 
+## 2026-12-05 — Comparación final con Google Sites: PASS
+
+**Estado:** HECHO. Proyecto cerrado y sin cambios de código.
+
+- Se accedió al editor y a la vista previa de Google Sites con la sesión de Google
+  del navegador de QA (`jodtll@gmail.com`). El sitio está **sin publicar**,
+  por lo que no hay URL pública `/view/`.
+- Comparación automática: 186 líneas de texto normalizado en Google Sites y 186 en
+  la réplica local, **0 diferencias**. Las 7 URLs de Unsplash y sus `alt` son idénticas.
+- Render coincidente salvo el marco propio de Google Sites (barra de vista previa,
+  aviso de sitio no publicado y título de página).
+- `qa.md` actualizado: fuente Google Sites en PASS, punto 6.2 con evidencia y
+  veredicto final PASS. `index.html` **no se modificó** (sigue con el hash original).
+- Capturas de evidencia en `qa/captures/` (ignoradas por Git).
+- Pendientes: **ninguno**. Repo privado `jon-torlen/casa-hub`, rama `main`, todo pusheado.
+
 ### Siguiente entrada (plantilla)
 
 ```markdown
