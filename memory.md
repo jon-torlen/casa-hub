@@ -146,6 +146,18 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
   ("easy the interstate", "prime the interstate", "the the main highways").
 - Commits: `7171ee8` (README), `2ccab1f` (redacción). QA `check-integrity.ps1` PASS.
 
+## 2026-12-06 — Capturas profesionales en el README
+
+**Estado:** HECHO.
+
+- Nuevas capturas limpias (sin cursor de vídeo) en `docs/screenshots/`:
+  `hero.png`, `servicios.png`, `vecindarios.png`, `calculadora.png`, `contacto.png`
+  (1280×720) y `movil.png` (390×844).
+- `README.md`: nueva sección "Capturas del sitio" con las 6 imágenes y sus descripciones.
+- `.gitignore`: excepción `!docs/screenshots/*.png` para versionar las capturas sin
+  incluir el resto de PNG (carpeta `X/` sigue ignorada).
+- Se reinició el navegador de QA para eliminar el cursor residual de las grabaciones.
+
 ### Siguiente entrada (plantilla)
 
 ```markdown

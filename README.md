@@ -8,6 +8,34 @@ Landing de una sola página para presentar servicios de **bienes raíces** y **f
 
 **Demo en vivo:** https://jon-torlen.github.io/casa-hub/
 
+## Capturas del sitio
+
+### Inicio — hero bilingüe
+
+![Hero de CasaHub PA con selector de servicios](docs/screenshots/hero.png)
+
+### Servicios — representación e hipotecas
+
+![Sección de servicios con los dos pilares](docs/screenshots/servicios.png)
+
+### Vecindarios — guías por región
+
+![Tarjetas de vecindarios con filtros por región](docs/screenshots/vecindarios.png)
+
+### Calculadora hipotecaria
+
+![Calculadora interactiva de pago mensual](docs/screenshots/calculadora.png)
+
+### Formulario de consulta
+
+![Formulario de contacto y consulta gratuita](docs/screenshots/contacto.png)
+
+### Diseño responsive
+
+![Vista móvil del sitio](docs/screenshots/movil.png)
+
+*Capturas de escritorio a 1280 × 720 px y vista móvil a 390 × 844 px.*
+
 ## ¿Para quién va dirigida?
 
 - **Agentes inmobiliarios** que quieren explicar su trabajo y captar contactos sin un sitio complejo.
