@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CasaHub PA | Real Estate & Mortgage Solutions in Eastern PA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#063718',     // Deep PA Forest Green from logo
+                            primary: '#15803d',  // Vibrant Emerald Green
+                            accent: '#65a30d',   // Lime Green highlight
+                            light: '#f0fdf4',    // Soft Mint tint
+                            surface: '#f8fafc',  // Clean Slate background
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-surface text-slate-800 antialiased selection:bg-brand-primary selection:text-white">
+
+    <!-- Top Contact & Bilingual Bar -->
+    <div class="bg-brand-dark text-white text-xs sm:text-sm py-2.5 px-4 border-b border-emerald-900">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center gap-1.5 text-emerald-200">
+                    <i class="fa-solid fa-location-dot text-lime-400"></i>
+                    <span>Lehigh Valley • Wilkes-Barre/Scranton • Poconos</span>
+                </span>
+                <span class="hidden md:inline text-emerald-700">|</span>
+                <span class="hidden md:flex items-center gap-1.5 font-medium text-lime-300" data-i18n="topTagline">
+                    <i class="fa-solid fa-language"></i> Hablamos Español — Tu Próximo Hogar
+                </span>
+            </div>
+            <div class="flex items-center space-x-3 ml-auto sm:ml-0">
+                <!-- English / Español Language Toggle Button -->
+                <div class="inline-flex rounded-lg bg-emerald-950/90 p-0.5 border border-emerald-700/80" role="group" aria-label="Language Switcher">
+                    <button type="button" onclick="setLanguage('en')" id="lang-en-btn" class="px-2.5 py-1 rounded-md text-xs font-bold bg-lime-400 text-brand-dark transition">
+                        English
+                    </button>
+                    <button type="button" onclick="setLanguage('es')" id="lang-es-btn" class="px-2.5 py-1 rounded-md text-xs font-bold text-emerald-200 hover:text-white transition">
+                        Español
+                    </button>
+                </div>
+
+                <a href="tel:5705890012" class="flex items-center gap-2 font-bold text-white hover:text-lime-400 transition">
+                    <span class="w-6 h-6 rounded-full bg-brand-primary flex items-center justify-center text-xs">
+                        <i class="fa-solid fa-phone"></i>
+                    </span>
+                    <span>570-589-0012</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo Recreation (Complete SVG matching CasaHub PA Emblem) -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-14 h-14 rounded-full bg-gradient-to-br from-brand-dark via-brand-primary to-lime-500 p-0.5 shadow-md group-hover:scale-105 transition-transform shrink-0">
+                        <div class="w-full h-full bg-gradient-to-b from-white to-lime-50 rounded-full flex items-center justify-center relative overflow-hidden">
+                            <svg viewBox="0 0 100 100" class="w-12 h-12" xmlns="http://www.w3.org/2000/svg" aria-label="CasaHub PA Logo">
+                                <!-- Outer Double Ring Accent -->
+                                <circle cx="50" cy="50" r="46" fill="none" stroke="#15803d" stroke-width="2.5"/>
+                                <circle cx="50" cy="50" r="42" fill="none" stroke="#65a30d" stroke-width="1.2"/>
+                                <!-- Background Skyline Silhouette -->
+                                <rect x="64" y="28" width="5" height="24" fill="#bbf7d0"/>
+                                <rect x="71" y="34" width="6" height="18" fill="#86efac"/>
+                                <!-- Pine Trees on Right -->
+                                <polygon points="68,38 63,48 73,48" fill="#063718"/>
+                                <polygon points="75,41 70,51 80,51" fill="#15803d"/>
+                                <!-- House Roof & Chimney -->
+                                <rect x="55" y="24" width="5" height="11" rx="1" fill="#063718"/>
+                                <path d="M22 45 L46 24 L70 45" fill="none" stroke="#063718" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <!-- 4-Pane Window -->
+                                <rect x="41" y="36" width="4" height="4" fill="#063718"/>
+                                <rect x="47" y="36" width="4" height="4" fill="#063718"/>
+                                <rect x="41" y="42" width="4" height="4" fill="#063718"/>
+                                <rect x="47" y="42" width="4" height="4" fill="#063718"/>
+                                <!-- Dynamic Green Swoosh & Arrow -->
+                                <path d="M16 40 Q 22 26 35 24" fill="none" stroke="#65a30d" stroke-width="3.5" stroke-linecap="round"/>
+                                <polygon points="34,19 41,24 34,29" fill="#65a30d"/>
+                                <path d="M18 57 Q 45 48 74 55 Q 48 56 18 57 Z" fill="#65a30d"/>
+                                <!-- PA Rolling Hills Bottom -->
+                                <path d="M14 74 Q 32 66 48 73 L48 82 Q 30 88 14 74 Z" fill="#15803d"/>
+                                <path d="M86 74 Q 68 66 52 73 L52 82 Q 70 88 86 74 Z" fill="#15803d"/>
+                                <!-- Center PA Badge -->
+                                <rect x="36" y="65" width="28" height="16" rx="3" fill="#063718"/>
+                                <text x="50" y="76.5" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">PA</text>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1">
+                            <span class="font-display font-extrabold text-2xl tracking-tight text-brand-dark leading-none">
+                                Casa<span class="text-brand-primary">Hub</span>
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded bg-brand-dark text-lime-400 font-display font-extrabold text-xs leading-none">
+                                PA
+                            </span>
+                        </div>
+                        <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-500 mt-1" data-i18n="brandSubtitle">Real Estate & Mortgage</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden lg:flex items-center space-x-8 font-medium text-sm text-slate-700">
+                    <a href="#dual-services" class="hover:text-brand-primary transition" data-i18n="navServices">Real Estate & Loans</a>
+                    <a href="#neighborhoods" class="hover:text-brand-primary transition" data-i18n="navNeighborhoods">PA Neighborhoods</a>
+                    <a href="#mortgage-tools" class="hover:text-brand-primary transition" data-i18n="navCalculator">Mortgage Calculator</a>
+                    <a href="#about" class="hover:text-brand-primary transition" data-i18n="navWhy">Why CasaHub PA</a>
+                </nav>
+
+                <!-- Action Buttons -->
+                <div class="hidden sm:flex items-center gap-3">
+                    <a href="#mortgage-tools" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-brand-dark bg-brand-light hover:bg-emerald-100 border border-emerald-200 transition" data-i18n="btnPreApproved">
+                        Get Pre-Approved
+                    </a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-brand-dark to-brand-primary hover:opacity-95 shadow-md shadow-emerald-900/15 transition" data-i18n="btnConsultation">
+                        Free Consultation
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Toggle Menu">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-3 shadow-xl">
+            <a href="#dual-services" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-brand-light hover:text-brand-primary" data-i18n="navServices">Real Estate & Mortgage</a>
+            <a href="#neighborhoods" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-brand-light hover:text-brand-primary" data-i18n="navNeighborhoods">PA Neighborhoods</a>
+            <a href="#mortgage-tools" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-brand-light hover:text-brand-primary" data-i18n="navCalculator">Mortgage Calculator</a>
+            <a href="#about" class="block py-2.5 px-3 rounded-lg font-medium text-slate-700 hover:bg-brand-light hover:text-brand-primary" data-i18n="navWhy">Why CasaHub PA</a>
+            
+            <!-- Mobile Language Switcher -->
+            <div class="flex items-center justify-between px-3 py-2 bg-slate-50 rounded-xl border border-slate-200">
+                <span class="text-xs font-bold text-slate-600">Idioma / Language:</span>
+                <div class="inline-flex rounded-lg bg-slate-200 p-0.5">
+                    <button type="button" onclick="setLanguage('en')" id="mobile-lang-en" class="px-3 py-1 rounded-md text-xs font-bold bg-brand-dark text-white">English</button>
+                    <button type="button" onclick="setLanguage('es')" id="mobile-lang-es" class="px-3 py-1 rounded-md text-xs font-bold text-slate-700">Español</button>
+                </div>
+            </div>
+
+            <div class="pt-2 grid grid-cols-2 gap-3">
+                <a href="tel:5705890012" class="text-center py-3 rounded-xl font-bold text-brand-dark bg-brand-light border border-emerald-200">
+                    <i class="fa-solid fa-phone mr-1"></i> <span data-i18n="btnCallNow">Call Now</span>
+                </a>
+                <a href="#contact" class="text-center py-3 rounded-xl font-bold text-white bg-brand-primary" data-i18n="btnGetStarted">
+                    Get Started
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Realtor-Pal Inspired Split Layout + Dual Pill Switcher) -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-light/70 via-white to-brand-surface pt-10 pb-20 lg:pt-16 lg:pb-28">
+        <!-- Subtle Decorative Background Shapes -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-lime-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Copy & Dual Focus -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-emerald-200 shadow-sm text-xs sm:text-sm font-semibold text-brand-dark">
+                        <span class="w-2 h-2 rounded-full bg-lime-500 animate-pulse"></span>
+                        <span data-i18n="heroBadge">One Roof. Two Solutions. Real Estate + Home Financing.</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-slate-900 leading-[1.12] tracking-tight" data-i18n="heroTitle">
+                        Buy, Sell & Finance Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-dark via-brand-primary to-lime-600">Pennsylvania Dream Home</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed" data-i18n="heroSubtitle">
+                        Skip the runaround between separate agents and lenders. <strong>CasaHub PA</strong> unites expert local real estate representation with tailored mortgage solutions across the <strong>Lehigh Valley, Wilkes-Barre/Scranton, and the Poconos</strong>.
+                    </p>
+
+                    <!-- Dual Mode Interactive Quick Selector -->
+                    <div class="bg-white p-2 rounded-2xl shadow-lg shadow-slate-200/70 border border-slate-200/80 max-w-xl">
+                        <div class="grid grid-cols-2 gap-2 mb-3">
+                            <button onclick="setHeroTab('realestate')" id="tab-realestate" class="py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-brand-dark text-white shadow">
+                                <i class="fa-solid fa-house-chimney"></i> <span data-i18n="tabAgent">Real Estate Agent</span>
+                            </button>
+                            <button onclick="setHeroTab('mortgage')" id="tab-mortgage" class="py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100">
+                                <i class="fa-solid fa-percent"></i> <span data-i18n="tabMortgage">Mortgage Lending</span>
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Tab Content -->
+                        <div id="hero-tab-content" class="p-3 bg-slate-50 rounded-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="font-bold text-slate-900 text-sm" id="hero-tab-title">Looking to Buy or Sell in Eastern PA?</p>
+                                <p class="text-xs text-slate-500 mt-0.5" id="hero-tab-desc">Local market mastery, neighborhood insights & strategic negotiation.</p>
+                            </div>
+                            <a href="#contact" id="hero-tab-cta" class="shrink-0 w-full sm:w-auto text-center px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-dark text-white text-sm font-semibold transition">
+                                Explore Regions
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Direct Contact & Trust Metrics -->
+                    <div class="pt-4 flex flex-wrap items-center gap-6 sm:gap-10 border-t border-slate-200/80">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider font-semibold text-slate-400" data-i18n="directCallLabel">Direct Call / Text</p>
+                            <a href="tel:5705890012" class="font-display font-extrabold text-xl sm:text-2xl text-brand-dark hover:text-brand-primary transition">
+                                (570) 589-0012
+                            </a>
+                        </div>
+                        <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900" data-i18n="metricRegionsTitle">3 Regions</p>
+                            <p class="text-xs text-slate-500 font-medium">NEPA, Lehigh & Poconos</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900" data-i18n="metricBilingualTitle">100% Bilingual</p>
+                            <p class="text-xs text-slate-500 font-medium">English & Español</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Modern Architectural Visual & Floating Dual Badges -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" 
+                            alt="Modern Pennsylvania Home Exterior" 
+                            onerror="this.src='https://placehold.co/800x1000/063718/ffffff?text=CasaHub+PA+Homes'"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                        
+                        <!-- Bottom Overlay Quote -->
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <span class="inline-block px-3 py-1 rounded-full bg-lime-500 text-brand-dark font-bold text-xs mb-2">
+                                Casas • Comunidades • Tu Futuro
+                            </span>
+                            <p class="font-display font-bold text-lg leading-snug">
+                                "Streamlining your keys and your mortgage under one trusted roof."
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 1: Mortgage Pre-Approval -->
+                    <div class="hidden sm:flex items-center gap-3.5 bg-white p-4 rounded-2xl shadow-xl border border-slate-100 absolute -left-8 top-10 max-w-xs">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-brand-primary flex items-center justify-center text-xl shrink-0">
+                            <i class="fa-solid fa-file-signature"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-brand-primary">Fast Pre-Approval</p>
+                            <p class="text-sm font-bold text-slate-900">FHA, VA, Conventional & First-Time Buyer Grants</p>
+                        </div>
+                    </div>
+
+                    <!-- Floating Card 2: Phone CTA -->
+                    <a href="tel:5705890012" class="flex items-center gap-3 bg-brand-dark text-white px-5 py-3.5 rounded-2xl shadow-xl border border-emerald-700 absolute -bottom-5 right-4 hover:scale-105 transition-transform">
+                        <div class="w-10 h-10 rounded-full bg-lime-400 text-brand-dark flex items-center justify-center font-bold">
+                            <i class="fa-solid fa-phone-volume"></i>
+                        </div>
+                        <div>
+                            <p class="text-[11px] text-emerald-200 uppercase font-semibold">Speak With Us Today</p>
+                            <p class="font-display font-bold text-base">570-589-0012</p>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dual-Pillar Services Section (Real Estate Agent + Mortgage Services) -->
+    <section id="dual-services" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-primary font-bold text-sm uppercase tracking-wider" data-i18n="pillarsTag">The CasaHub PA Advantage</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2" data-i18n="pillarsHeading">
+                    Two Essential Services, One Seamless Experience
+                </h2>
+                <p class="text-slate-600 mt-3 text-base sm:text-lg" data-i18n="pillarsSubheading">
+                    Whether you are searching for the right community or locking in a competitive interest rate, our dual expertise saves you time, money, and stress.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- Pillar 1: Real Estate Representation -->
+                <div class="rounded-3xl p-8 sm:p-10 bg-brand-surface border border-slate-200/80 hover:border-brand-primary/50 transition-all shadow-sm hover:shadow-xl flex flex-col justify-between">
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-brand-dark text-lime-400 flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-brand-dark text-xs font-bold mb-3" data-i18n="pillar1Badge">
+                            PILLAR 01 • REAL ESTATE AGENT
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mb-4" data-i18n="pillar1Title">
+                            Buyer & Seller Representation
+                        </h3>
+                        <p class="text-slate-600 mb-6 leading-relaxed" data-i18n="pillar1Desc">
+                            Deep local roots across Eastern Pennsylvania mean you get hyper-accurate pricing, off-market insights, and fierce negotiation from offer to closing table.
+                        </p>
+                        <ul class="space-y-3.5 text-sm sm:text-base text-slate-700 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-primary mt-1"></i>
+                                <span><strong>Strategic Home Buying:</strong> Custom neighborhood matching in Lehigh Valley, NEPA & Poconos.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-primary mt-1"></i>
+                                <span><strong>Maximum Value Selling:</strong> Modern digital marketing, staging guidance & pricing analytics.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-brand-primary mt-1"></i>
+                                <span><strong>Relocation & Vacation Homes:</strong> Seamless guidance for NY/NJ commuters & Pocono retreats.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#neighborhoods" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl bg-white border-2 border-brand-dark text-brand-dark font-bold hover:bg-brand-dark hover:text-white transition">
+                        <span data-i18n="pillar1Cta">Explore Popular Neighborhoods</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <!-- Pillar 2: Mortgage & Home Financing -->
+                <div class="rounded-3xl p-8 sm:p-10 bg-gradient-to-br from-brand-dark to-emerald-950 text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-lime-400/10 blur-2xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="w-14 h-14 rounded-2xl bg-lime-400 text-brand-dark flex items-center justify-center text-2xl mb-6 shadow-md">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <div class="inline-block px-3 py-1 rounded-full bg-emerald-800/80 text-lime-300 text-xs font-bold mb-3" data-i18n="pillar2Badge">
+                            PILLAR 02 • MORTGAGE SOLUTIONS
+                        </div>
+                        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-4" data-i18n="pillar2Title">
+                            Tailored Home Loans & Pre-Approval
+                        </h3>
+                        <p class="text-emerald-100/90 mb-6 leading-relaxed" data-i18n="pillar2Desc">
+                            Know your exact buying power before you tour a single home. We structure competitive mortgage options designed around your financial goals.
+                        </p>
+                        <ul class="space-y-3.5 text-sm sm:text-base text-emerald-50 mb-8">
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-lime-400 mt-1"></i>
+                                <span><strong>Same-Day Pre-Approval Letters:</strong> Strengthen your offer in competitive PA markets.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-lime-400 mt-1"></i>
+                                <span><strong>Flexible Loan Programs:</strong> Conventional, FHA (3.5% down), VA (0% down), USDA & Jumbo.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <i class="fa-solid fa-circle-check text-lime-400 mt-1"></i>
+                                <span><strong>Refinancing & Equity Options:</strong> Lower your monthly rate or tap into home equity.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="#mortgage-tools" class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-xl bg-lime-400 text-brand-dark font-extrabold hover:bg-lime-300 transition shadow-lg">
+                        <span data-i18n="pillar2Cta">Calculate Your Monthly Payment</span>
+                        <i class="fa-solid fa-calculator"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Neighborhoods Section (Lehigh Valley, Wilkes-Barre/Scranton, Poconos) -->
+    <!-- Note: Explicitly NO "Featured Properties" per user request; focused 100% on Neighborhoods -->
+    <section id="neighborhoods" class="py-20 bg-brand-surface border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="text-brand-primary font-bold text-sm uppercase tracking-wider" data-i18n="neighTag">Regional Market Guides</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2" data-i18n="neighHeading">
+                        Popular PA Neighborhoods We Serve
+                    </h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl" data-i18n="neighSubheading">
+                        From bustling historic downtowns to peaceful mountain communities, explore the top neighborhoods across our three core Pennsylvania regions.
+                    </p>
+                </div>
+
+                <!-- Region Filter Pills -->
+                <div class="flex flex-wrap gap-2" id="region-filters">
+                    <button onclick="filterNeighborhoods('all')" class="region-btn active px-4 py-2 rounded-xl text-sm font-bold bg-brand-dark text-white transition" data-region="all" data-i18n="filterAll">
+                        All Regions
+                    </button>
+                    <button onclick="filterNeighborhoods('lehigh')" class="region-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition" data-region="lehigh">
+                        Lehigh Valley
+                    </button>
+                    <button onclick="filterNeighborhoods('nepa')" class="region-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition" data-region="nepa">
+                        Wilkes-Barre / Scranton
+                    </button>
+                    <button onclick="filterNeighborhoods('poconos')" class="region-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition" data-region="poconos">
+                        Pocono Mountains
+                    </button>
+                </div>
+            </div>
+
+            <!-- Neighborhood Cards Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="neighborhood-grid">
+                
+                <!-- 1. Lehigh Valley: Bethlehem & Allentown -->
+                <div class="neighborhood-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col" data-region="lehigh">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80" 
+                            alt="Lehigh Valley Historic Neighborhood"
+                            onerror="this.src='https://placehold.co/800x500/063718/ffffff?text=Lehigh+Valley'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-lime-300 text-xs font-bold">
+                                Lehigh Valley
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">
+                                Bethlehem, Allentown & Easton
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                One of Pennsylvania's fastest-growing corridors. Known for revitalized downtowns, top-rated suburban school districts like Parkland & Saucon Valley, and easy I-78 commuter access.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">West End Allentown</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Historic Bethlehem</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">College Hill Easton</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Macungie</span>
+                            </div>
+                        </div>
+                        <button onclick="inquireNeighborhood('Lehigh Valley (Allentown/Bethlehem/Easton)')" class="w-full py-3 px-4 rounded-xl bg-brand-light hover:bg-brand-primary text-brand-dark hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>Request Lehigh Valley Market Report</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Wilkes-Barre / Scranton (NEPA) -->
+                <div class="neighborhood-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col" data-region="nepa">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" 
+                            alt="Wilkes-Barre Scranton Suburban Neighborhood"
+                            onerror="this.src='https://placehold.co/800x500/15803d/ffffff?text=Wilkes-Barre+Scranton'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-lime-300 text-xs font-bold">
+                                Wilkes-Barre / Scranton
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">
+                                Kingston, Clarks Summit & Mountain Top
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Exceptional affordability paired with tight-knit communities in Luzerne and Lackawanna counties. Ideal for families, healthcare professionals, and first-time homebuyers.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Clarks Summit</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Kingston & Forty Fort</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Mountain Top</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Green Ridge Scranton</span>
+                            </div>
+                        </div>
+                        <button onclick="inquireNeighborhood('Wilkes-Barre / Scranton Area')" class="w-full py-3 px-4 rounded-xl bg-brand-light hover:bg-brand-primary text-brand-dark hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>Request Wilkes-Barre/Scranton Guide</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Pocono Mountains Area -->
+                <div class="neighborhood-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col" data-region="poconos">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" 
+                            alt="Pocono Mountains Scenic Home"
+                            onerror="this.src='https://placehold.co/800x500/063718/ffffff?text=Pocono+Mountains'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-lime-300 text-xs font-bold">
+                                Pocono Area
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">
+                                Stroudsburg, Mount Pocono & Lake Harmony
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Scenic mountain living, gated lake communities, and prime I-80 access. A top destination for primary residences, weekend getaways, and investment properties.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Stroudsburg</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Tannersville</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Lake Harmony</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Milford & Dingmans Ferry</span>
+                            </div>
+                        </div>
+                        <button onclick="inquireNeighborhood('Pocono Mountains Area')" class="w-full py-3 px-4 rounded-xl bg-brand-light hover:bg-brand-primary text-brand-dark hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>Request Pocono Area Guide</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. Lehigh Valley Suburbs: Emmaus & Nazareth -->
+                <div class="neighborhood-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col" data-region="lehigh">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=800&q=80" 
+                            alt="Emmaus and Nazareth PA"
+                            onerror="this.src='https://placehold.co/800x500/15803d/ffffff?text=Emmaus+%26+Nazareth'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-lime-300 text-xs font-bold">
+                                Lehigh Valley
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">
+                                Emmaus, Nazareth & Whitehall
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Charming borough squares, farmers markets, and modern townhome developments offering convenience to major Lehigh Valley healthcare and logistics hubs.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Emmaus Triangle</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Nazareth</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Whitehall</span>
+                            </div>
+                        </div>
+                        <button onclick="inquireNeighborhood('Emmaus / Nazareth / Whitehall')" class="w-full py-3 px-4 rounded-xl bg-brand-light hover:bg-brand-primary text-brand-dark hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>Explore Suburb Options</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. NEPA Back Mountain & Pittston -->
+                <div class="neighborhood-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col" data-region="nepa">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" 
+                            alt="Dallas Back Mountain PA"
+                            onerror="this.src='https://placehold.co/800x500/063718/ffffff?text=Dallas+%26+Back+Mountain'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-lime-300 text-xs font-bold">
+                                Wilkes-Barre / Scranton
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">
+                                Dallas (Back Mountain), Pittston & Dunmore
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Spacious wooded lots in the Back Mountain, revitalized dining in Pittston, and central convenience in Dunmore right at the I-81 / I-84 interchange.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Dallas & Shavertown</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Pittston</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Dunmore</span>
+                            </div>
+                        </div>
+                        <button onclick="inquireNeighborhood('Dallas / Pittston / Dunmore')" class="w-full py-3 px-4 rounded-xl bg-brand-light hover:bg-brand-primary text-brand-dark hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>Explore NEPA Communities</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 6. Pocono West End & Lake Wallenpaupack -->
+                <div class="neighborhood-card group bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col" data-region="poconos">
+                    <div class="relative h-56 overflow-hidden bg-slate-200">
+                        <img 
+                            src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=800&q=80" 
+                            alt="Brodheadsville and Lake Wallenpaupack"
+                            onerror="this.src='https://placehold.co/800x500/15803d/ffffff?text=Brodheadsville+%26+Hawley'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-4 left-4">
+                            <span class="px-3 py-1 rounded-full bg-brand-dark/90 backdrop-blur-sm text-lime-300 text-xs font-bold">
+                                Pocono Area
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">
+                                Brodheadsville, Saylorsburg & Lake Wallenpaupack
+                            </h3>
+                            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                                Peaceful Monroe and Pike county living bridging the Poconos and Lehigh Valley via Route 33, plus year-round lakefront recreation near Hawley.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Brodheadsville</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Saylorsburg</span>
+                                <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">Hawley / Wallenpaupack</span>
+                            </div>
+                        </div>
+                        <button onclick="inquireNeighborhood('Brodheadsville / Lake Wallenpaupack')" class="w-full py-3 px-4 rounded-xl bg-brand-light hover:bg-brand-primary text-brand-dark hover:text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                            <span>Explore Pocono Living</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Mortgage Payment & Affordability Calculator -->
+    <section id="mortgage-tools" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-slate-900 rounded-[2rem] p-6 sm:p-10 lg:p-14 text-white shadow-2xl relative overflow-hidden">
+                <!-- Background Accent -->
+                <div class="absolute top-0 right-0 w-96 h-96 bg-brand-primary/20 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-12 gap-10 items-center relative z-10">
+                    <!-- Calculator Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-900/90 text-lime-400 text-xs font-bold uppercase tracking-wider mb-2" data-i18n="calcBadge">
+                                Smart Mortgage Estimator
+                            </span>
+                            <h2 class="font-display font-extrabold text-3xl sm:text-4xl" data-i18n="calcHeading">
+                                Estimate Your Monthly PA Payment
+                            </h2>
+                            <p class="text-slate-300 text-sm sm:text-base mt-2" data-i18n="calcSubheading">
+                                Adjust home price, down payment, and loan term to plan your budget before making an offer.
+                            </p>
+                        </div>
+
+                        <!-- Home Price Slider -->
+                        <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="home-price" class="text-sm font-semibold text-slate-300">Target Home Price</label>
+                                <span id="home-price-display" class="font-display font-extrabold text-xl text-lime-400">$325,000</span>
+                            </div>
+                            <input type="range" id="home-price" min="100000" max="900000" step="5000" value="325000" class="w-full accent-lime-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
+                            <div class="flex justify-between text-xs text-slate-400 mt-1">
+                                <span>$100k</span>
+                                <span>$500k</span>
+                                <span>$900k</span>
+                            </div>
+                        </div>
+
+                        <!-- Down Payment & Interest Rate -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="down-payment" class="text-sm font-semibold text-slate-300">Down Payment (%)</label>
+                                    <span id="down-payment-display" class="font-display font-bold text-lg text-white">5% ($16,250)</span>
+                                </div>
+                                <input type="range" id="down-payment" min="0" max="40" step="1" value="5" class="w-full accent-lime-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
+                            </div>
+
+                            <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+                                <div class="flex justify-between items-center mb-2">
+                                    <label for="interest-rate" class="text-sm font-semibold text-slate-300">Est. Interest Rate</label>
+                                    <span id="interest-rate-display" class="font-display font-bold text-lg text-white">6.25%</span>
+                                </div>
+                                <input type="range" id="interest-rate" min="3.5" max="9.5" step="0.125" value="6.25" class="w-full accent-lime-400 cursor-pointer h-2 bg-slate-700 rounded-lg">
+                            </div>
+                        </div>
+
+                        <!-- Loan Term Selector -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 bg-slate-800/80 p-4 rounded-2xl border border-slate-700">
+                            <span class="text-sm font-semibold text-slate-300">Loan Term:</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="setLoanTerm(30)" id="term-30" class="term-btn px-4 py-2 rounded-xl text-sm font-bold bg-lime-400 text-brand-dark">30 Years</button>
+                                <button type="button" onclick="setLoanTerm(20)" id="term-20" class="term-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-700 text-white hover:bg-slate-600">20 Years</button>
+                                <button type="button" onclick="setLoanTerm(15)" id="term-15" class="term-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-700 text-white hover:bg-slate-600">15 Years</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Card -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-gradient-to-b from-brand-primary to-brand-dark p-7 sm:p-8 rounded-3xl border border-emerald-500/40 shadow-2xl">
+                            <p class="text-emerald-200 text-xs font-bold uppercase tracking-wider" data-i18n="calcEstLabel">Estimated Monthly Payment</p>
+                            <div class="flex items-baseline gap-2 my-2">
+                                <span id="monthly-total" class="font-display font-extrabold text-4xl sm:text-5xl text-white">$2,340</span>
+                                <span class="text-emerald-200 text-sm" data-i18n="calcPerMonth">/ month</span>
+                            </div>
+                            <p class="text-xs text-emerald-100/80 mb-6" data-i18n="calcDisclaimer">Includes estimated PA property taxes & homeowners insurance.</p>
+
+                            <div class="space-y-3 border-t border-emerald-700/70 pt-5 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-emerald-100">Principal & Interest</span>
+                                    <span id="pi-breakdown" class="font-bold text-white">$1,901</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-emerald-100">Est. PA Property Tax</span>
+                                    <span id="tax-breakdown" class="font-bold text-white">$339</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-emerald-100">Est. Home Insurance</span>
+                                    <span id="ins-breakdown" class="font-bold text-white">$100</span>
+                                </div>
+                                <div class="flex justify-between pt-2 border-t border-emerald-700/70">
+                                    <span class="text-lime-300 font-semibold">Total Loan Amount</span>
+                                    <span id="loan-amount-display" class="font-bold text-lime-300">$308,750</span>
+                                </div>
+                            </div>
+
+                            <div class="mt-7 space-y-3">
+                                <a href="#contact" class="block w-full text-center py-3.5 px-6 rounded-xl bg-lime-400 hover:bg-lime-300 text-brand-dark font-extrabold text-sm transition shadow-lg" data-i18n="calcLockBtn">
+                                    Lock In Your Pre-Approval
+                                </a>
+                                <a href="tel:5705890012" class="block w-full text-center py-2.5 px-4 rounded-xl bg-brand-dark/60 hover:bg-brand-dark text-white font-semibold text-xs border border-emerald-600/50 transition">
+                                    570-589-0012
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why CasaHub PA / Process Section -->
+    <section id="about" class="py-20 bg-brand-surface">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-primary font-bold text-sm uppercase tracking-wider">How It Works</span>
+                <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+                    Your Path from Pre-Approval to Keys in Hand
+                </h2>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-brand-dark text-lime-400 font-display font-extrabold flex items-center justify-center mb-4">01</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Dual Strategy Call</h3>
+                    <p class="text-sm text-slate-600">Call <strong>570-589-0012</strong> or book online to align your ideal PA neighborhood with your comfortable monthly budget.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-brand-dark text-lime-400 font-display font-extrabold flex items-center justify-center mb-4">02</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Fast Pre-Approval</h3>
+                    <p class="text-sm text-slate-600">Get verified financing options (FHA, VA, Conventional) so sellers take your offer seriously right away.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-brand-dark text-lime-400 font-display font-extrabold flex items-center justify-center mb-4">03</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Neighborhood Tours</h3>
+                    <p class="text-sm text-slate-600">Tour homes across Lehigh Valley, Wilkes-Barre/Scranton, or the Poconos with expert local insight.</p>
+                </div>
+
+                <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm">
+                    <div class="w-10 h-10 rounded-xl bg-brand-dark text-lime-400 font-display font-extrabold flex items-center justify-center mb-4">04</div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2">Seamless Closing</h3>
+                    <p class="text-sm text-slate-600">With real estate and mortgage coordinated together, closing day is smooth, transparent, and on schedule.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consultation & Lead Capture Section -->
+    <section id="contact" class="py-20 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-brand-primary font-bold text-sm uppercase tracking-wider" data-i18n="contactTag">Connect With CasaHub PA</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900" data-i18n="contactHeading">
+                        Ready to Make Your Move in Pennsylvania?
+                    </h2>
+                    <p class="text-slate-600 leading-relaxed" data-i18n="contactSubheading">
+                        Whether you need a Real Estate Agent, a Mortgage Pre-Approval, or both—reach out today for a no-pressure consultation in English or Spanish.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <a href="tel:5705890012" class="flex items-center gap-4 p-4 rounded-2xl bg-brand-light border border-emerald-200 hover:border-brand-primary transition">
+                            <div class="w-12 h-12 rounded-xl bg-brand-dark text-lime-400 flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-brand-primary">Call or Text Directly</p>
+                                <p class="font-display font-extrabold text-xl text-slate-900">570-589-0012</p>
+                            </div>
+                        </a>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-brand-dark flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-map-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-500">Service Coverage</p>
+                                <p class="font-bold text-slate-900 text-sm">Lehigh Valley • Wilkes-Barre / Scranton • Pocono Area</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-brand-dark flex items-center justify-center text-xl shrink-0">
+                                <i class="fa-solid fa-comments"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase text-slate-500">Bilingual Support</p>
+                                <p class="font-bold text-slate-900 text-sm">Atención completa en Inglés y Español</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Form Column -->
+                <div class="lg:col-span-7">
+                    <form id="consultation-form" class="bg-brand-surface p-6 sm:p-10 rounded-3xl border border-slate-200 shadow-lg space-y-5">
+                        <h3 class="font-display font-extrabold text-2xl text-slate-900" data-i18n="formTitle">Request Free Consultation</h3>
+                        
+                        <!-- Service Interest Checkboxes -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">I am interested in:</label>
+                            <div class="grid sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="serviceType" value="Real Estate + Mortgage" checked class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-slate-300 bg-white text-center text-xs font-bold text-slate-700 peer-checked:bg-brand-dark peer-checked:text-white peer-checked:border-brand-dark transition">
+                                        Both (Agent + Loan)
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="serviceType" value="Real Estate Only" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-slate-300 bg-white text-center text-xs font-bold text-slate-700 peer-checked:bg-brand-dark peer-checked:text-white peer-checked:border-brand-dark transition">
+                                        Buying / Selling
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="serviceType" value="Mortgage Only" class="peer sr-only">
+                                    <div class="p-3 rounded-xl border border-slate-300 bg-white text-center text-xs font-bold text-slate-700 peer-checked:bg-brand-dark peer-checked:text-white peer-checked:border-brand-dark transition">
+                                        Mortgage / Refi
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="fullName" class="block text-sm font-semibold text-slate-700 mb-1">Full Name *</label>
+                                <input type="text" id="fullName" required placeholder="Maria Rodriguez" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-sm font-semibold text-slate-700 mb-1">Phone Number *</label>
+                                <input type="tel" id="phone" required placeholder="(570) 555-0199" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="email" class="block text-sm font-semibold text-slate-700 mb-1">Email Address</label>
+                                <input type="email" id="email" placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="targetArea" class="block text-sm font-semibold text-slate-700 mb-1">Preferred PA Region</label>
+                                <select id="targetArea" class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none text-sm">
+                                    <option value="Lehigh Valley (Allentown/Bethlehem/Easton)">Lehigh Valley</option>
+                                    <option value="Wilkes-Barre / Scranton Area">Wilkes-Barre / Scranton</option>
+                                    <option value="Pocono Mountains Area">Pocono Mountains</option>
+                                    <option value="Not Sure Yet / Multiple Areas">Exploring Multiple Areas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="notes" class="block text-sm font-semibold text-slate-700 mb-1">How can we help you? (Optional)</label>
+                            <textarea id="notes" rows="3" placeholder="Tell us about your timeline, target neighborhood, or pre-approval goals..." class="w-full px-4 py-3 rounded-xl bg-white border border-slate-300 focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none text-sm"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 px-6 rounded-xl bg-gradient-to-r from-brand-dark to-brand-primary hover:opacity-95 text-white font-display font-bold text-base shadow-lg shadow-emerald-900/20 transition flex items-center justify-center gap-2">
+                            <span data-i18n="formSubmitBtn">Send Request to CasaHub PA</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Floating Bottom English / Español Toggle Bar -->
+    <div class="fixed bottom-4 left-4 z-40">
+        <div class="inline-flex items-center gap-1 bg-brand-dark/95 backdrop-blur-md text-white p-1.5 rounded-full shadow-2xl border border-emerald-600/60">
+            <span class="pl-2.5 pr-1 text-xs text-lime-400"><i class="fa-solid fa-globe"></i></span>
+            <button type="button" onclick="setLanguage('en')" id="bottom-lang-en" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-lime-400 text-brand-dark transition">
+                English
+            </button>
+            <button type="button" onclick="setLanguage('es')" id="bottom-lang-es" class="px-3 py-1.5 rounded-full text-xs font-extrabold text-emerald-100 hover:text-white transition">
+                Español
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-emerald-100 pt-16 pb-10 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-emerald-800/80">
+                <!-- Brand Info -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow shrink-0 flex items-center justify-center">
+                            <svg viewBox="0 0 100 100" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="50" cy="50" r="46" fill="none" stroke="#15803d" stroke-width="3"/>
+                                <path d="M22 48 L48 25 L74 48" fill="none" stroke="#063718" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="43" y="39" width="4" height="4" fill="#063718"/>
+                                <rect x="49" y="39" width="4" height="4" fill="#063718"/>
+                                <rect x="43" y="45" width="4" height="4" fill="#063718"/>
+                                <rect x="49" y="45" width="4" height="4" fill="#063718"/>
+                                <rect x="33" y="62" width="34" height="18" rx="4" fill="#063718"/>
+                                <text x="50" y="75" text-anchor="middle" fill="#a3e635" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">PA</text>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-2xl text-white">Casa<span class="text-lime-400">Hub</span> PA</span>
+                    </div>
+                    <p class="text-sm text-emerald-200/80 leading-relaxed">
+                        Tu Próximo Hogar — Casas • Comunidades • Tu Futuro. Dedicated Real Estate & Mortgage guidance across Eastern Pennsylvania.
+                    </p>
+                    <a href="tel:5705890012" class="inline-flex items-center gap-2 font-display font-bold text-lg text-lime-400 hover:text-white transition">
+                        <i class="fa-solid fa-phone"></i> 570-589-0012
+                    </a>
+                </div>
+
+                <!-- Regions -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-4">PA Regions Served</h4>
+                    <ul class="space-y-2.5 text-sm text-emerald-200/80">
+                        <li><a href="#neighborhoods" class="hover:text-lime-400 transition">Lehigh Valley (Allentown, Bethlehem, Easton)</a></li>
+                        <li><a href="#neighborhoods" class="hover:text-lime-400 transition">Wilkes-Barre & Kingston</a></li>
+                        <li><a href="#neighborhoods" class="hover:text-lime-400 transition">Scranton & Clarks Summit</a></li>
+                        <li><a href="#neighborhoods" class="hover:text-lime-400 transition">Stroudsburg & Pocono Mountains</a></li>
+                    </ul>
+                </div>
+
+                <!-- Dual Services -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-4">Our Services</h4>
+                    <ul class="space-y-2.5 text-sm text-emerald-200/80">
+                        <li><a href="#dual-services" class="hover:text-lime-400 transition">Home Buying Representation</a></li>
+                        <li><a href="#dual-services" class="hover:text-lime-400 transition">Home Selling & Valuation</a></li>
+                        <li><a href="#mortgage-tools" class="hover:text-lime-400 transition">Mortgage Pre-Approval</a></li>
+                        <li><a href="#mortgage-tools" class="hover:text-lime-400 transition">FHA, VA & Conventional Loans</a></li>
+                    </ul>
+                </div>
+
+                <!-- Quick CTA -->
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-4">Get Pre-Approved</h4>
+                    <p class="text-sm text-emerald-200/80 mb-4">
+                        Start your homeownership journey with confidence today.
+                    </p>
+                    <a href="#contact" class="inline-block px-5 py-3 rounded-xl bg-lime-400 text-brand-dark font-bold text-sm hover:bg-lime-300 transition">
+                        Schedule Consultation
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-emerald-300/70">
+                <p>&copy; <span id="current-year"></span> CasaHub PA. All Rights Reserved. Equal Housing Opportunity.</p>
+                <p>Serving Lehigh Valley, Wilkes-Barre/Scranton & The Poconos • (570) 589-0012</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Notification Modal (Replaces alert() per system standards) -->
+    <div id="toast-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-100 text-center transform transition-all">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-brand-primary flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2">Request Received!</h3>
+            <p id="toast-message" class="text-slate-600 text-sm leading-relaxed mb-6">
+                Thank you for contacting CasaHub PA. A specialist will reach out shortly, or you can call us directly at 570-589-0012.
+            </p>
+            <button onclick="closeToastModal()" class="w-full py-3 px-6 rounded-xl bg-brand-dark text-white font-bold text-sm hover:bg-brand-primary transition">
+                Back to CasaHub PA
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript Interactivity -->
+    <script>
+        // Set dynamic year
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Bilingual Translations (English & Español)
+        let currentLang = 'en';
+        let currentHeroTab = 'realestate';
+
+        const translations = {
+            en: {
+                topTagline: '<i class="fa-solid fa-language"></i> Hablamos Español — Tu Próximo Hogar',
+                brandSubtitle: 'Real Estate & Mortgage',
+                navServices: 'Real Estate & Loans',
+                navNeighborhoods: 'PA Neighborhoods',
+                navCalculator: 'Mortgage Calculator',
+                navWhy: 'Why CasaHub PA',
+                btnPreApproved: 'Get Pre-Approved',
+                btnConsultation: 'Free Consultation',
+                btnCallNow: 'Call Now',
+                btnGetStarted: 'Get Started',
+                heroBadge: 'One Roof. Two Solutions. Real Estate + Home Financing.',
+                heroTitle: 'Buy, Sell & Finance Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-dark via-brand-primary to-lime-600">Pennsylvania Dream Home</span>',
+                heroSubtitle: 'Skip the runaround between separate agents and lenders. <strong>CasaHub PA</strong> unites expert local real estate representation with tailored mortgage solutions across the <strong>Lehigh Valley, Wilkes-Barre/Scranton, and the Poconos</strong>.',
+                tabAgent: 'Real Estate Agent',
+                tabMortgage: 'Mortgage Lending',
+                heroTabRETitle: 'Looking to Buy or Sell in Eastern PA?',
+                heroTabREDesc: 'Local market mastery in Lehigh Valley, Wilkes-Barre/Scranton & Poconos.',
+                heroTabRECta: 'Explore Regions',
+                heroTabMTTitle: 'Need Fast Mortgage Pre-Approval?',
+                heroTabMTDesc: 'Compare FHA, VA, and Conventional rates with a local lending partner.',
+                heroTabMTCta: 'Calculate Payment',
+                directCallLabel: 'Direct Call / Text',
+                metricRegionsTitle: '3 Regions',
+                metricBilingualTitle: '100% Bilingual',
+                pillarsTag: 'The CasaHub PA Advantage',
+                pillarsHeading: 'Two Essential Services, One Seamless Experience',
+                pillarsSubheading: 'Whether you are searching for the right community or locking in a competitive interest rate, our dual expertise saves you time, money, and stress.',
+                pillar1Badge: 'PILLAR 01 • REAL ESTATE AGENT',
+                pillar1Title: 'Buyer & Seller Representation',
+                pillar1Desc: 'Deep local roots across Eastern Pennsylvania mean you get hyper-accurate pricing, off-market insights, and fierce negotiation from offer to closing table.',
+                pillar1Cta: 'Explore Popular Neighborhoods',
+                pillar2Badge: 'PILLAR 02 • MORTGAGE SOLUTIONS',
+                pillar2Title: 'Tailored Home Loans & Pre-Approval',
+                pillar2Desc: 'Know your exact buying power before you tour a single home. We structure competitive mortgage options designed around your financial goals.',
+                pillar2Cta: 'Calculate Your Monthly Payment',
+                neighTag: 'Regional Market Guides',
+                neighHeading: 'Popular PA Neighborhoods We Serve',
+                neighSubheading: 'From bustling historic downtowns to peaceful mountain communities, explore the top neighborhoods across our three core Pennsylvania regions.',
+                filterAll: 'All Regions',
+                calcBadge: 'Smart Mortgage Estimator',
+                calcHeading: 'Estimate Your Monthly PA Payment',
+                calcSubheading: 'Adjust home price, down payment, and loan term to plan your budget before making an offer.',
+                calcEstLabel: 'Estimated Monthly Payment',
+                calcPerMonth: '/ month',
+                calcDisclaimer: 'Includes estimated PA property taxes & homeowners insurance.',
+                calcLockBtn: 'Lock In Your Pre-Approval',
+                contactTag: 'Connect With CasaHub PA',
+                contactHeading: 'Ready to Make Your Move in Pennsylvania?',
+                contactSubheading: 'Whether you need a Real Estate Agent, a Mortgage Pre-Approval, or both—reach out today for a no-pressure consultation in English or Spanish.',
+                formTitle: 'Request Free Consultation',
+                formSubmitBtn: 'Send Request to CasaHub PA'
+            },
+            es: {
+                topTagline: '<i class="fa-solid fa-language"></i> We Speak English — Tu Próximo Hogar',
+                brandSubtitle: 'Bienes Raíces e Hipotecas',
+                navServices: 'Bienes Raíces y Préstamos',
+                navNeighborhoods: 'Vecindarios en PA',
+                navCalculator: 'Calculadora Hipotecaria',
+                navWhy: 'Por Qué CasaHub PA',
+                btnPreApproved: 'Pre-Aprobación',
+                btnConsultation: 'Consulta Gratis',
+                btnCallNow: 'Llamar Ahora',
+                btnGetStarted: 'Comenzar',
+                heroBadge: 'Un Solo Techo. Dos Soluciones. Bienes Raíces + Financiamiento.',
+                heroTitle: 'Compra, Vende y Financia Tu <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-dark via-brand-primary to-lime-600">Hogar Soñado en Pensilvania</span>',
+                heroSubtitle: 'Evita complicaciones entre agentes y prestamistas separados. <strong>CasaHub PA</strong> une asesoría inmobiliaria experta con soluciones hipotecarias a tu medida en <strong>Lehigh Valley, Wilkes-Barre/Scranton y los Poconos</strong>.',
+                tabAgent: 'Agente Inmobiliario',
+                tabMortgage: 'Préstamos Hipotecarios',
+                heroTabRETitle: '¿Buscas Comprar o Vender en el Este de PA?',
+                heroTabREDesc: 'Dominio del mercado local en Lehigh Valley, Wilkes-Barre/Scranton y Poconos.',
+                heroTabRECta: 'Explorar Regiones',
+                heroTabMTTitle: '¿Necesitas Pre-Aprobación Rápida?',
+                heroTabMTDesc: 'Compara préstamos FHA, VA y Convencionales con un experto local.',
+                heroTabMTCta: 'Calcular Pago',
+                directCallLabel: 'Llamada / Texto Directo',
+                metricRegionsTitle: '3 Regiones',
+                metricBilingualTitle: '100% Bilingüe',
+                pillarsTag: 'La Ventaja CasaHub PA',
+                pillarsHeading: 'Dos Servicios Esenciales, Una Sola Experiencia',
+                pillarsSubheading: 'Ya sea que busques la comunidad ideal o asegurar una tasa de interés competitiva, nuestra doble experiencia te ahorra tiempo y dinero.',
+                pillar1Badge: 'PILAR 01 • AGENTE DE BIENES RAÍCES',
+                pillar1Title: 'Representación de Compradores y Vendedores',
+                pillar1Desc: 'Profundas raíces locales en el este de Pensilvania para darte precios exactos y negociación estratégica desde la oferta hasta el cierre.',
+                pillar1Cta: 'Explorar Vecindarios Populares',
+                pillar2Badge: 'PILAR 02 • SOLUCIONES HIPOTECARIAS',
+                pillar2Title: 'Préstamos Hipotecarios y Pre-Aprobación',
+                pillar2Desc: 'Conoce tu poder de compra exacto antes de visitar casas. Estructuramos opciones hipotecarias diseñadas según tus metas financieras.',
+                pillar2Cta: 'Calcula Tu Pago Mensual',
+                neighTag: 'Guías Regionales del Mercado',
+                neighHeading: 'Vecindarios Populares en PA que Servimos',
+                neighSubheading: 'Desde centros históricos hasta comunidades tranquilas en las montañas, explora los mejores vecindarios en nuestras tres regiones de Pensilvania.',
+                filterAll: 'Todas las Regiones',
+                calcBadge: 'Estimador Hipotecario Inteligente',
+                calcHeading: 'Calcula Tu Pago Mensual en PA',
+                calcSubheading: 'Ajusta el precio de la vivienda, el pago inicial y el plazo del préstamo para planificar tu presupuesto.',
+                calcEstLabel: 'Pago Mensual Estimado',
+                calcPerMonth: '/ mes',
+                calcDisclaimer: 'Incluye impuestos de propiedad estimados en PA y seguro de vivienda.',
+                calcLockBtn: 'Obtén Tu Pre-Aprobación',
+                contactTag: 'Conecta Con CasaHub PA',
+                contactHeading: '¿Listo Para Dar el Paso en Pensilvania?',
+                contactSubheading: 'Ya sea que necesites un Agente de Bienes Raíces, Pre-Aprobación Hipotecaria o ambos—contáctanos hoy en Español o Inglés.',
+                formTitle: 'Solicitar Consulta Gratuita',
+                formSubmitBtn: 'Enviar Solicitud a CasaHub PA'
+            }
+        };
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const dict = translations[lang];
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+
+            // Sync all English / Español toggle buttons (top bar, mobile drawer, floating bottom bar)
+            const activeTop = "px-2.5 py-1 rounded-md text-xs font-bold bg-lime-400 text-brand-dark transition";
+            const inactiveTop = "px-2.5 py-1 rounded-md text-xs font-bold text-emerald-200 hover:text-white transition";
+            document.getElementById('lang-en-btn').className = lang === 'en' ? activeTop : inactiveTop;
+            document.getElementById('lang-es-btn').className = lang === 'es' ? activeTop : inactiveTop;
+
+            const activeMobile = "px-3 py-1 rounded-md text-xs font-bold bg-brand-dark text-white";
+            const inactiveMobile = "px-3 py-1 rounded-md text-xs font-bold text-slate-700";
+            document.getElementById('mobile-lang-en').className = lang === 'en' ? activeMobile : inactiveMobile;
+            document.getElementById('mobile-lang-es').className = lang === 'es' ? activeMobile : inactiveMobile;
+
+            const activeBottom = "px-3 py-1.5 rounded-full text-xs font-extrabold bg-lime-400 text-brand-dark transition";
+            const inactiveBottom = "px-3 py-1.5 rounded-full text-xs font-extrabold text-emerald-100 hover:text-white transition";
+            document.getElementById('bottom-lang-en').className = lang === 'en' ? activeBottom : inactiveBottom;
+            document.getElementById('bottom-lang-es').className = lang === 'es' ? activeBottom : inactiveBottom;
+
+            // Refresh hero tab text in selected language
+            setHeroTab(currentHeroTab);
+        }
+
+        // Mobile Navigation Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Hero Dual-Pillar Tab Switcher
+        function setHeroTab(mode) {
+            currentHeroTab = mode;
+            const dict = translations[currentLang];
+            const btnRealEstate = document.getElementById('tab-realestate');
+            const btnMortgage = document.getElementById('tab-mortgage');
+            const title = document.getElementById('hero-tab-title');
+            const desc = document.getElementById('hero-tab-desc');
+            const cta = document.getElementById('hero-tab-cta');
+
+            if (mode === 'realestate') {
+                btnRealEstate.className = "py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-brand-dark text-white shadow";
+                btnMortgage.className = "py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100";
+                title.textContent = dict.heroTabRETitle;
+                desc.textContent = dict.heroTabREDesc;
+                cta.textContent = dict.heroTabRECta;
+                cta.href = "#neighborhoods";
+            } else {
+                btnMortgage.className = "py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-brand-dark text-white shadow";
+                btnRealEstate.className = "py-2.5 px-4 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-slate-600 hover:bg-slate-100";
+                title.textContent = dict.heroTabMTTitle;
+                desc.textContent = dict.heroTabMTDesc;
+                cta.textContent = dict.heroTabMTCta;
+                cta.href = "#mortgage-tools";
+            }
+        }
+
+        // Neighborhood Region Filter
+        function filterNeighborhoods(region) {
+            const cards = document.querySelectorAll('.neighborhood-card');
+            const buttons = document.querySelectorAll('.region-btn');
+
+            buttons.forEach(btn => {
+                if (btn.dataset.region === region) {
+                    btn.className = "region-btn active px-4 py-2 rounded-xl text-sm font-bold bg-brand-dark text-white transition";
+                } else {
+                    btn.className = "region-btn px-4 py-2 rounded-xl text-sm font-bold bg-white text-slate-700 hover:bg-emerald-50 border border-slate-200 transition";
+                }
+            });
+
+            cards.forEach(card => {
+                if (region === 'all' || card.dataset.region === region) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Pre-fill Consultation Form when clicking a Neighborhood button
+        function inquireNeighborhood(areaName) {
+            const notesField = document.getElementById('notes');
+            notesField.value = `I would like more information about buying/financing a home in the ${areaName}.`;
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Interactive Mortgage Calculator Logic
+        let selectedLoanTerm = 30;
+        const priceSlider = document.getElementById('home-price');
+        const downSlider = document.getElementById('down-payment');
+        const rateSlider = document.getElementById('interest-rate');
+
+        function setLoanTerm(years) {
+            selectedLoanTerm = years;
+            document.querySelectorAll('.term-btn').forEach(btn => {
+                btn.className = "term-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-700 text-white hover:bg-slate-600";
+            });
+            document.getElementById(`term-${years}`).className = "term-btn px-4 py-2 rounded-xl text-sm font-bold bg-lime-400 text-brand-dark";
+            calculateMortgage();
+        }
+
+        function calculateMortgage() {
+            const homePrice = parseFloat(priceSlider.value);
+            const downPercent = parseFloat(downSlider.value);
+            const annualRate = parseFloat(rateSlider.value);
+
+            const downDollar = Math.round(homePrice * (downPercent / 100));
+            const loanAmount = homePrice - downDollar;
+
+            // Update Input Displays
+            document.getElementById('home-price-display').textContent = '$' + homePrice.toLocaleString();
+            document.getElementById('down-payment-display').textContent = `${downPercent}% ($${downDollar.toLocaleString()})`;
+            document.getElementById('interest-rate-display').textContent = annualRate.toFixed(2) + '%';
+            document.getElementById('loan-amount-display').textContent = '$' + loanAmount.toLocaleString();
+
+            // Monthly Principal & Interest Formula
+            const monthlyRate = (annualRate / 100) / 12;
+            const totalPayments = selectedLoanTerm * 12;
+            let principalAndInterest = 0;
+
+            if (monthlyRate > 0) {
+                principalAndInterest = loanAmount * (monthlyRate * Math.pow(1 + monthlyRate, totalPayments)) / (Math.pow(1 + monthlyRate, totalPayments) - 1);
+            } else {
+                principalAndInterest = loanAmount / totalPayments;
+            }
+
+            // Estimated PA Property Taxes (~1.25% annual average) & Homeowners Insurance (~$1,200/yr)
+            const estMonthlyTax = (homePrice * 0.0125) / 12;
+            const estMonthlyIns = 100;
+            const totalMonthly = Math.round(principalAndInterest + estMonthlyTax + estMonthlyIns);
+
+            document.getElementById('pi-breakdown').textContent = '$' + Math.round(principalAndInterest).toLocaleString();
+            document.getElementById('tax-breakdown').textContent = '$' + Math.round(estMonthlyTax).toLocaleString();
+            document.getElementById('ins-breakdown').textContent = '$' + estMonthlyIns.toLocaleString();
+            document.getElementById('monthly-total').textContent = '$' + totalMonthly.toLocaleString();
+        }
+
+        priceSlider.addEventListener('input', calculateMortgage);
+        downSlider.addEventListener('input', calculateMortgage);
+        rateSlider.addEventListener('input', calculateMortgage);
+        calculateMortgage();
+
+        // Form Submission Handler with Custom Modal
+        const form = document.getElementById('consultation-form');
+        const toastModal = document.getElementById('toast-modal');
+        const toastMessage = document.getElementById('toast-message');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('fullName').value;
+            const service = document.querySelector('input[name="serviceType"]:checked').value;
+            const area = document.getElementById('targetArea').value;
+
+            toastMessage.textContent = `Thank you, ${name}! Your ${service} inquiry for ${area} has been received. Call or text us anytime at 570-589-0012 for immediate assistance.`;
+            toastModal.classList.remove('hidden');
+            toastModal.classList.add('flex');
+            form.reset();
+        });
+
+        function closeToastModal() {
+            toastModal.classList.add('hidden');
+            toastModal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>

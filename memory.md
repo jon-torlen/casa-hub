@@ -1,0 +1,71 @@
+# Memory — CasaHub PA
+
+Registro cronológico de **cambios, decisiones y pendientes** del proyecto.
+Es un historial append-only: no se reescriben entradas anteriores; se añade una nueva.
+
+## Convención
+
+- Una entrada por cambio o lote de cambios, con fecha `YYYY-MM-DD`.
+- Incluir: qué cambió, por qué, archivos afectados y estado (HECHO / PENDIENTE / BLOQUEADO).
+- Si se modifica `index.html`, indicar el hash SHA-256 antes y después.
+- Antes de cada push a GitHub: actualizar `memory.md` y ejecutar `qa\check-integrity.ps1`.
+
+---
+
+## 2026-12-05 — Configuración inicial de la réplica y del repositorio
+
+**Estado:** HECHO (con un pendiente de acceso).
+
+### Contexto
+
+- El usuario entregó un sitio de Google Sites
+  (`https://sites.google.com/d/1gATKwq1JIguBKGWolItnkajbQQ0OwdT_/p/1SehwcCN3Drdoi64q-t0Zg80tEkPvHIaI/edit`)
+  y un archivo de código `casahub_pa_real_estate_mortgage_hub.html` descargado.
+- Se verificó que el archivo en `C:\PROYECTOS\LANDINGS\casa-hub` y el de `Downloads`
+  son idénticos (mismo SHA-256) y que el código está completo (cierra con `</html>`).
+- El enlace de Google Sites redirige a `accounts.google.com` (login). Tampoco está
+  disponible de forma anónima la raíz `.../d/<id>/`. **No se pudo inspeccionar el original.**
+
+### Decisiones
+
+- Enfoque **híbrido** elegido por el usuario: usar el HTML entregado como base y preparar
+  QA para contrastar con Google Sites cuando se proporcione acceso.
+- `casahub_pa_real_estate_mortgage_hub.html` queda como **referencia canónica inmutable**.
+- `index.html` es la copia publicable, byte-por-byte de la referencia.
+- Se conservan las URLs externas originales (Unsplash, CDNs) para no alterar imágenes ni código.
+- No se añaden secciones nuevas: la exclusión de "Featured Properties" era intencional.
+
+### Archivos creados
+
+| Archivo | Contenido |
+| --- | --- |
+| `index.html` | Copia exacta del código entregado (93,464 bytes, 1,302 líneas). |
+| `README.md` | Descripción, ejecución local, QA y pasos para GitHub. |
+| `qa.md` | Plan de QA (código, contenido, imágenes, interactividad, comparación futura). |
+| `qa/check-integrity.ps1` | Script de verificación automática de integridad. |
+| `memory.md` | Este registro. |
+| `.gitignore` | Exclusiones de OS/editor/capturas de QA. |
+
+### Verificación
+
+- SHA-256 de referencia e `index.html`:
+  `72890DC3661B75CCFFFF4F1239FF2C1C3585D46CD9A8BFA9D023CE1358039FE5`.
+- Coincidencia byte-por-byte confirmada con `Get-FileHash`.
+
+### Pendiente / bloqueado
+
+- **BLOQUEADO:** comparar la réplica con el Google Sites original. Se necesita una de estas:
+  URL pública publicada, capturas de pantalla del sitio o sesión de Google iniciada.
+- Registrar el resultado de esa comparación en `qa.md` (tabla del punto 7) y aquí.
+
+### Siguiente entrada (plantilla)
+
+```markdown
+## YYYY-MM-DD — <título>
+**Estado:** HECHO / PENDIENTE / BLOQUEADO
+- Cambio: ...
+- Archivos: ...
+- Hash index.html antes: ...
+- Hash index.html después: ...
+- QA: PASS / FAIL (detalle) ...
+```
