@@ -1,36 +1,68 @@
-# CasaHub PA — Sitio dividido (HTML / CSS / JS)
+# CasaHub PA — Landing inmobiliaria e hipotecaria bilingüe
 
-Versión del landing CasaHub PA con el **mismo diseño y funcionalidad** que la réplica original,
-reorganizada en archivos separados y con **datos ficticios** + crédito del autor.
+[![GitHub Pages](https://img.shields.io/badge/demo-en%20vivo-2ea44f)](https://jon-torlen.github.io/casa-hub/)
 
-## Estado actual
+Landing de una sola página para presentar servicios de **bienes raíces** y **financiamiento hipotecario** en el este de Pensilvania. Diseño moderno en verde, navegación clara y experiencia completa en **inglés y español**.
 
-- **`index.html`**: HTML semántico; ya no contiene CSS ni JavaScript inline.
-- **`assets/css/styles.css`**: estilos personalizados (incluye el crédito del footer).
-- **`assets/js/tailwind-config.js`**: configuración de marca de Tailwind (colores y fuentes).
-- **`assets/js/app.js`**: toda la interactividad (idiomas, calculadora, filtros, formulario).
-- **`assets/img/jt.jpg`**: avatar del crédito.
-- **`casahub_pa_real_estate_mortgage_hub.html`**: referencia histórica original (inmutable).
-- Datos ficticios: teléfono `555-010-0199`, correo `nombre@ejemplo.com` y nombres de
-  regiones/ciudades inventados (Valverde Valley, Harborview/Stonegate, Sierra Azul, etc.).
-- Crédito en el footer: `creado por: Jonathan Toro` → https://jon-torlen.github.io/
+> Proyecto de demostración: teléfono, correo y localidades son **ficticios**.
 
-## Estructura
+**Demo en vivo:** https://jon-torlen.github.io/casa-hub/
 
-| Archivo | Uso |
+## ¿Para quién va dirigida?
+
+- **Agentes inmobiliarios** que quieren explicar su trabajo y captar contactos sin un sitio complejo.
+- **Prestamistas hipotecarios / loan officers** que necesitan mostrar programas (FHA, VA, Convencional) y generar pre-aprobaciones.
+- **Compradores y vendedores hispanos** que buscan información clara en su idioma.
+- **Compradores primerizos** que necesitan entender pagos mensuales, enganche y plazos antes de decidir.
+- **Inversionistas y personas en reubicación** que comparan regiones y comunidades.
+- **Equipos de marketing** que buscan una plantilla reutilizable para otros mercados o marcas.
+
+## Potencial
+
+- Captar leads desde una sola página con formulario y teléfono clicable.
+- Explicar dos líneas de negocio (agentado + hipotecas) sin saturar al visitante.
+- Reducir la fricción del primer contacto: el visitante llega con un pago estimado y una región de interés.
+- Adaptarse a otras marcas o mercados cambiando colores, textos y localidades.
+- Servir como pieza de portafolio demostrando HTML/CSS/JS sin frameworks ni backend.
+
+## Funcionalidades
+
+- **Idioma EN/ES** sincronizado en tres lugares: barra superior, menú móvil y botón flotante (49 textos traducidos).
+- **Hero** con selector interactivo *Real Estate Agent* / *Mortgage Lending* que cambia el mensaje y el destino del CTA.
+- **Servicios** en dos pilares con beneficios y llamadas a la acción.
+- **Vecindarios**: 6 tarjetas con filtros por región (Valverde Valley, Harborview–Stonegate, Sierra Azul).
+- **Calculadora hipotecaria**: precio, enganche, tasa y plazos de 30/20/15 años; desglose de capital e intereses, impuestos, seguro, total mensual y monto del préstamo.
+- **Proceso** en 4 pasos, desde la llamada inicial hasta el cierre.
+- **Formulario de consulta** con validación nativa, selección de servicio y modal de confirmación.
+- **Navegación sticky**, menú móvil, diseño responsive y footer con crédito al autor.
+
+## Tecnología
+
+| Capa | Tecnología |
 | --- | --- |
-| `index.html` | Punto de entrada; solo HTML + enlaces a CSS/JS. |
-| `assets/css/styles.css` | Estilos propios (scroll suave y crédito del autor). |
-| `assets/js/tailwind-config.js` | Config de Tailwind (debe cargar después del CDN). |
-| `assets/js/app.js` | Lógica de la página. |
-| `assets/img/jt.jpg` | Imagen pequeña del crédito (22×22 px en pantalla). |
-| `casahub_pa_real_estate_mortgage_hub.html` | Copia original del código entregado (referencia histórica). |
-| `qa.md` / `qa/check-integrity.ps1` | Plan y script de QA. |
-| `memory.md` | Registro cronológico de cambios. |
+| Estructura | HTML5 semántico, sin frameworks |
+| Estilos | Tailwind CSS (Play CDN) + configuración de marca y CSS propio |
+| Interactividad | JavaScript vanilla (sin librerías) |
+| Tipografía | Inter y Plus Jakarta Sans (Google Fonts) |
+| Iconografía | Font Awesome 6.4 |
+| Imágenes | Unsplash (7 fotos) y avatar local del crédito |
+| Despliegue | GitHub Pages (archivos estáticos, sin build) |
 
-## Ver en local
+No hay backend: el formulario confirma localmente y no envía datos.
 
-Se necesita internet para los CDNs (Tailwind, Google Fonts, Font Awesome) y las fotos de Unsplash.
+## Estructura del proyecto
+
+```text
+index.html                    Punto de entrada (solo HTML)
+assets/css/styles.css         Estilos propios
+assets/js/tailwind-config.js  Colores y fuentes de la marca
+assets/js/app.js              Traducciones, filtros, calculadora y formulario
+assets/img/jt.jpg             Imagen del crédito
+qa.md, qa/check-integrity.ps1 Verificación de estructura y contenido
+memory.md                     Registro de cambios
+```
+
+## Ejecutar en local
 
 ```powershell
 python -m http.server 8080      # si Python está instalado
@@ -38,29 +70,13 @@ npx.cmd serve .                 # alternativa con Node
 # abrir http://localhost:8080
 ```
 
-> Importante: servir por HTTP (no abrir con `file://`) para que se carguen CSS/JS externos.
+Se necesita conexión a internet para los CDNs y las imágenes externas. Servir por HTTP
+(no abrir con `file://`) para que carguen correctamente CSS y JS.
 
-## QA
+## Datos de contacto (ficticios)
 
-```powershell
-powershell -ExecutionPolicy Bypass -File qa\check-integrity.ps1
-```
+Teléfono `555-010-0199` · Correo `nombre@ejemplo.com`.
 
-El checklist completo está en [`qa.md`](qa.md). El script verifica estructura, datos ficticios,
-crédito, secciones, textos y funciones; los hashes se muestran como información, no como fallo.
+## Crédito
 
-## GitHub
-
-Repositorio privado: **https://github.com/jon-torlen/casa-hub**, rama `main`, remoto `origin`.
-
-```powershell
-git add .
-git commit -m "Descripcion del cambio"
-git push
-```
-
-Antes de cada push: ejecutar el QA y añadir una entrada a `memory.md`.
-
-## Contacto ficticio
-
-Teléfono `555-010-0199`, correo de ejemplo `nombre@ejemplo.com`. No son datos reales.
+Creado por **Jonathan Toro** — https://jon-torlen.github.io/
