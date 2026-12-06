@@ -58,6 +58,23 @@ Es un historial append-only: no se reescriben entradas anteriores; se añade una
   URL pública publicada, capturas de pantalla del sitio o sesión de Google iniciada.
 - Registrar el resultado de esa comparación en `qa.md` (tabla del punto 7) y aquí.
 
+## 2026-12-05 — Verificación local, ajuste de README y commit inicial
+
+**Estado:** HECHO.
+
+- Ejecutado `qa\check-integrity.ps1`: **PASS** en los 35 checks (hash byte-por-byte incluido).
+- Render verificado con Playwright sobre servidor Node temporal (`http://localhost:8080`):
+  full-page correcto, 7 imágenes cargadas, idiomas EN/ES, calculadora y filtro de regiones
+  funcionando. Detalles y captura en `qa.md` (punto 5.1).
+- Consola: warning esperado de Tailwind CDN y 404 de `favicon.ico` (ausente en el original).
+  No se “corrigen” para no alterar el código de referencia.
+- `README.md` ajustado: este equipo no tiene Python; se documenta alternativa con Node
+  (`npx.cmd serve .`, ya que `npx.ps1` está bloqueado por la política de ejecución).
+- Git: `git init` + commit `8a0759b` con 7 archivos. Rama actual `master`.
+- `qa/captures/` queda fuera del repo por `.gitignore`.
+
+**Pendiente sin cambios:** comparación contra Google Sites (requiere acceso).
+
 ### Siguiente entrada (plantilla)
 
 ```markdown

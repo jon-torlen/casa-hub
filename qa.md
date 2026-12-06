@@ -131,11 +131,26 @@ Resoluciones a revisar: **1440×900** (desktop), **768×1024** (tablet) y **390�
 
 > Las capturas generadas se guardan en `qa/captures/` y están excluidas por `.gitignore`.
 
+### 5.1 Smoke test ejecutado (2026-12-05)
+
+Servido con un servidor Node temporal y verificado en navegador:
+
+- Render full-page correcto: título `CasaHub PA | Real Estate & Mortgage Solutions in Eastern PA`,
+  las 7 secciones visibles y las 7 fotos de Unsplash cargadas (`qa/captures/local-desktop.png`).
+- Toggle a Español → H1 `Compra, Vende y Financia Tu Hogar Soñado en Pensilvania`,
+  botón activo resaltado; volver a English restaura el H1 original.
+- Calculadora: inicial `$2,340` → al subir precio a `$500,000`, `$3,545`;
+  display `$500,000`. Filtro `Lehigh Valley` → 2 tarjetas visibles.
+- Consola: único warning esperado de `cdn.tailwindcss.com` (propio del código original)
+  y un 404 de `/favicon.ico` (el HTML original no declara favicon). **No son regresiones**;
+  no se corrigen para no alterar el código de referencia.
+
 ## 7. Registro de resultados
 
 | Fecha | Ítem | Resultado | Notas |
 | --- | --- | --- | --- |
 | 2026-12-05 | Integridad de código (hash + checks) | PASS | `index.html` idéntico a la referencia; script `qa/check-integrity.ps1` |
+| 2026-12-05 | Render y smoke test local | PASS | Captura full-page + idiomas, calculadora y filtros verificados (punto 5.1) |
 | 2026-12-05 | Comparación visual con Google Sites | PENDIENTE | Sitio requiere login de Google; se necesita URL pública o capturas |
 
 **Veredicto actual:** la réplica es exacta respecto del código entregado.

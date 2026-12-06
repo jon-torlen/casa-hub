@@ -31,12 +31,17 @@ La página es un único HTML estático. Requiere conexión a internet para los C
 (Tailwind, Google Fonts, Font Awesome) y las imágenes de Unsplash.
 
 ```powershell
-# Opción 1: servidor local recomendado
+# Opción 1: servidor local con Python (si está instalado)
 python -m http.server 8080
-# abrir http://localhost:8080
 
-# Opción 2: simplemente abrir index.html en el navegador
+# Opción 2: servidor local con Node (sin instalar paquetes)
+npx.cmd serve .
+
+# Opción 3: abrir index.html directamente en el navegador
+# En todos los casos: http://localhost:8080
 ```
+
+> En este equipo no hay Python; se validó con un servidor Node temporal fuera del repo.
 
 ## QA
 
